@@ -34,6 +34,7 @@ It prints the message to the Message Log window (**Windows > Message Log**).
 
 ### ===, == operators
 == compares the value of the variables `0 == false is true;  0 == null is false`
+
 === compares the type and value of the variables `0 === false is false;  0 === 0 is true`
 
 
