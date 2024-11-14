@@ -1,6 +1,3 @@
-# matchPivot.js
-Match all selected (target) layer(s)' pivot point to the last selected (source) layer's pivot, without moving the layers themselves.
-
 ## Implementation
 The algorithm is simple. 
 1. Get target(s) and source layer from the list of selected layers using `selection.selectedNodes()`. Source layer will always be at the end of the list (`index = list_lenght-1`)
