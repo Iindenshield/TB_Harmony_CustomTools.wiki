@@ -59,6 +59,7 @@ Harmony treats selections of different node types inconsistently. Therefore, it 
 
 ```javascript
 // click target (s) first, source later
+// By Iolanda Filipponi https://www.linkedin.com/in/iolandafilipponi/
 
 function matchPivot() {
 	
