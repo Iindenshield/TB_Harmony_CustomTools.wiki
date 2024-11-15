@@ -13,7 +13,7 @@ These functions group multiple actions within a script into a single operation. 
 ###### source: https://docs.toonboom.com/help/harmony-20/scripting/script/classscene.html#afe794b757a6d36416136083f483ec40a
 
 ### node
-Nodes can have identical names, so, their identified by their full path. The full path is `Top/FirstParentGroup/.../nParentGroup/NodeName` and it always starts with the root group name, **Top**.
+Nodes can have identical names, so, they're identified by their full path. The full path is `Top/FirstParentGroup/.../nParentGroup/NodeName` and it always starts with the root group name, **Top**.
 
 ###### source: https://docs.toonboom.com/help/harmony-20/scripting/script/classnode.html#details
 
