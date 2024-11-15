@@ -27,7 +27,13 @@ These functions get the source's pivot (`node.getPivot()`) and change the value 
 
 ![image](https://github.com/user-attachments/assets/38049bfc-9b09-4c71-a023-371f6e78f529)
 
-However, `node.getPivot()` returned values might not exactly match source's Pivot tab values due to differences in local and global space. Therefore, the new pivot's position will be the same but `node.getPivot()` returned values (`Point3d` object, which contains the `X`, `Y`, and `Z` coordinates) and Pivot tab's values will be different. 
+However, `node.getPivot()` returned values might not exactly match source's Pivot tab values due to differences in local and global space.
+
+`Source pivot X coord: -15.72912890761056`
+
+`Source pivot Y coord: 3.472213886889751`
+
+Therefore, the new pivot's position will be the same but `node.getPivot()` returned values (`Point3d` object, which contains the `X`, `Y`, and `Z` coordinates) and Pivot tab's values will be different. 
 
 ###### source: https://docs.toonboom.com/help/harmony-20/scripting/script/classnode.html#aad2f580ae40fe9575f9872f680648e19, https://docs.toonboom.com/help/harmony-20/scripting/script/classnode.html#ad5c707905cb2f1ab1cc4344013f97189
 
