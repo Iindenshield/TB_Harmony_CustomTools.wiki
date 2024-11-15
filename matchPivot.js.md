@@ -1,7 +1,7 @@
 ![IF_MatchPivot_example](https://github.com/user-attachments/assets/05790810-ec3a-4edf-8e39-619c23b20e8e)
 
 ## Implementation
-The algorithm is simple. 
+The algorithm is simple:
 1. Get target(s) and source layer from the list of selected layers using `selection.selectedNodes()`. Source layer will always be at the end of the list (`index = list_lenght-1`)
 2. Loop over each target layer and match its pivot to the source pivot. Note: `currentTarget` contains the [layer's path](#node)
 
