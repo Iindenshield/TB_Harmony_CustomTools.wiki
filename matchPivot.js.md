@@ -54,7 +54,7 @@ Here (line 37), Logical AND is used to exclude specific types (not `PEG` **and**
 ## Further improvements
 Harmony treats selections of different node types inconsistently. Therefore, it might reorder selected nodes based on type rather than respecting selection order. My goal is to find a workaround and implement a `matchTransform` tool similar to Autodesk Maya's.
 
-:arrow_right_hook: script file, [here](https://github.com/Iindenshield/TB_Harmony_CustomTools/blob/main/IF_MatchPivot.js)
+:arrow_right_hook: script file, [here](https://github.com/Iindenshield/TB_Harmony_CustomTools/blob/main/src/IF_MatchPivot.js)
 
 
 ```javascript
