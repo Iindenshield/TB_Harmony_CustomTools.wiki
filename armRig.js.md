@@ -23,10 +23,10 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 * **arm_guides-G**: a group where guides are stored. They will be used to correctly place Pegs
 * **Hand, Lower_Arm and Upper_Arm drawing layers**: can be considered as the geometry
 
-1. Get a list of the selected nodes and a list of all nodes in the scene (except for arm guides)
-2. Create extra pegs: arm master and lower arm + hand pegs
+1. Get a list of selected nodes and a list of all nodes in the scene (except for arm guides)
+2. Create extra pegs: arm master and lower arm + hand peg
 3. Create a peg for each drawing layer then match its pivot to the corresponding guide's pivot
-4. Rename sublayers accordingly to their parent drawing layers
+4. Rename sublayers accordingly to their parent drawing layer
 
 ## Code analysis
 
