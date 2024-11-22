@@ -30,6 +30,13 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 
 ## Code analysis
 ### makeList()
+> **Parameters**  
+> elements : set of elements  
+> nElements : number of elements  
+>  
+> **Returns**  
+> a JavaScript array
+
 In TB Harmony, ``selection.selectedNodes()`` —and many other functions— does not return a regular JavaScript array. So, here is a custom function that returns an actual array. 
 
 ```javascript
@@ -44,7 +51,35 @@ function makeList(elements, nElements) {
 
 }
 ```
-Now, if you 
+Now, ```MessageLog.trace("Is newList an Array? " + Array.isArray(newList));``` will return ```true```.
+
+### getAllDescendants()
+> **Parameters**  
+> parentNodePath : set of elements   
+>  
+> **Returns**  
+> a JavaScript array
+
+```javascript
+function getAllDescendants(parentNodePath) {
+	var listOfDescendants = [];
+	var directChildren = node.subNodes(parentNodePath);
+
+        // Loop through all direct children
+	for (var c = 0; c < directChildren.length; c++) {
+		var child = directChildren[c];
+                // Add child to descendants list
+		listOfDescendants.push(child); // Add child to descendants list
+
+		// Recursively find and add grandchildren and beyond
+		var childDescendants = getAllDescendants(child);
+		// concatenate the current direct child's descendants list with the parentNode's direct children list
+                listOfDescendants = listOfDescendants.concat(childDescendants);
+        }
+	return listOfDescendants;
+}
+```
+
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
