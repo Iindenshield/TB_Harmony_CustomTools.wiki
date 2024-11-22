@@ -55,10 +55,12 @@ Now, ```MessageLog.trace("Is newList an Array? " + Array.isArray(newList));``` w
 
 ### getAllDescendants()
 > **Parameters**  
-> parentNodePath : set of elements   
+> parentNodePath : the full path of a node   
 >  
 > **Returns**  
-> a JavaScript array
+> an array containing all descendant nodes of the input node
+
+In TB Harmony, ```node.subNodes(inputNode)``` only retrieves the direct child nodes of a given node. So, to get **all** descendant nodes this custom function can be used. Note that if ```inputNode === "Top"``` the output array will contain all nodes in the scene.
 
 ```javascript
 function getAllDescendants(parentNodePath) {
@@ -69,7 +71,7 @@ function getAllDescendants(parentNodePath) {
 	for (var c = 0; c < directChildren.length; c++) {
 		var child = directChildren[c];
                 // Add child to descendants list
-		listOfDescendants.push(child); // Add child to descendants list
+		listOfDescendants.push(child);
 
 		// Recursively find and add grandchildren and beyond
 		var childDescendants = getAllDescendants(child);
