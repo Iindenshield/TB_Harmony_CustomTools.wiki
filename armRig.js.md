@@ -2,10 +2,10 @@
 ###### DISCLAIMER: I won't explain the process of building an arm.
 
 1. Create three drawing layers: Upper_Arm-guide, Lower_Arm-guide and Hand-guide. Group them under arm_guides-G
-2. On each layer, create an ellipses that is going to represent the corrsponding joint (e.g. Lower_Arm-guide's ellipses represents the elbow joint)
+2. On each layer, create an ellipses and place it to mark the corresponding joint position (e.g. Lower_Arm-guide's ellipses represents the elbow joint)
 3. Draw the arm following the guides (useful tutorial by Fabio Gioffre: [Perfect Arm Joints in Harmony 22](https://www.youtube.com/watch?v=m_hs9519r2U)) and store each part on separate drawing layers: Upper_Arm, Lower_Arm and Hand
 
-> Expected arm's structure:
+> Expected arm's structure (Hand, Lower_Arm and Upper_Arm may have sublayers such as CUTTER, OVERLAY, etc...):
 ```
 Top
 ├── arm_guides-G
@@ -16,7 +16,24 @@ Top
 ├── Lower_Arm
 └── Upper_Arm
 ```
+4. Select Hand, Lower_Arm and Upper_Arm (order doesn't matter), then run the script
 
 ## Implementation
+The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGear, AdvancedSkeleton):
+* **arm_guides-G**: a group where guides are stored. They will be used to correctly place Pegs
+* **Hand, Lower_Arm and Upper_Arm drawing layers**: can be considered as the geometry
+
+1. Get a list of the selected nodes and a list of all nodes in the scene (except for arm guides)
+2. Create extra pegs: arm master and lower arm + hand pegs
+3. Create a peg for each drawing layer then match its pivot to the corresponding guide's pivot
+4. Rename sublayers accordingly to their parent drawing layers
 
 ## Code analysis
+
+
+## Further improvements
+Refinement to create a complete and usable arm module:
+* A separate script to automatically create the arm guides
+* UI to easily managing guide drawings and rig building separately
+* Hide arm_guides-G group after building the rig
+* Group Hand, Lower_Arm and Upper_Arm under the arm-G group
