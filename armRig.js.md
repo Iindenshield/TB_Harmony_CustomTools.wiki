@@ -30,8 +30,21 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 
 ## Code analysis
 ### makeList()
-In TB Harmony, ``selection.selectedNodes()`` —and many other functions— does not return a regular JavaScript array.
+In TB Harmony, ``selection.selectedNodes()`` —and many other functions— does not return a regular JavaScript array. So, here is a custom function that returns an actual array. 
 
+```javascript
+function makeList(elements, nElements) {
+
+	// creates a javascript Array
+	var newList = [];
+	for (var sl=0; sl < nElements; sl++) {
+		newList.push(elements[sl]);
+	}
+	return newList;
+
+}
+```
+Now, if you 
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
