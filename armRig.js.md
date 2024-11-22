@@ -29,6 +29,8 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 4. Rename sublayers accordingly to their parent drawing layer
 
 ## Code analysis
+### makeList()
+In TB Harmony, ``selection.selectedNodes()`` —and many other functions— does not return a regular JavaScript array.
 
 
 ## Further improvements
