@@ -53,14 +53,6 @@ function makeList(elements, nElements) {
 ```
 Now, ```MessageLog.trace("Is newList an Array? " + Array.isArray(newList));``` will return ```true```.
 
-### Anonymous Functions
-> **Parameters**  
-> item: a placeholder for the actual element we are calling the function over 
-
-In JavaScript, functions that are defined without a name are known as a anonymous/callback functions —`function(item)`, for example. They are usually passed as arguments to other functions, which use their returned values to perform their tasks.
-
-Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
-
 ### getAllDescendants()
 > **Parameters**  
 > parentNodePath : the full path of a node   
@@ -127,9 +119,15 @@ In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me
 
 
 ## renameSublayers()
+> **Parameters**  
+> parentNodePath : the full path of a node   
+>  
+> **Returns**  
+> an array containing all descendant nodes of the input node
 
+This function renames all sublayers of a given layer.
 ```javascript
-function renameSublayers(sceneNodes, selNodes) {
+function renameSublayers(listOfAllNodes, listOfSelLayers) {
 	sceneNodes = sceneNodes.filter(function(item) {
 		return selNodes.indexOf(item) === -1;
 	});
@@ -151,8 +149,24 @@ function renameSublayers(sceneNodes, selNodes) {
 }
 ```
 
-### getParentLayer()
+### Anonymous Functions
+> **Parameters**  
+> item: a placeholder for the actual element we are calling the function over 
 
+In JavaScript, functions that are defined without a name are known as a anonymous/callback functions —`function(item)`, for example. They are usually passed as arguments to other functions, which use their returned values to perform their tasks —`.filter(), for example`.
+
+Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
+
+### getParentLayer()
+> **Parameters**  
+> parentNodePath : the full path of a node   
+>  
+> **Returns**  
+> an array containing all descendant nodes of the input node
+
+Find the parent of a given node.
+
+```javascript
 function getParentLayer(inputNode, listOfLayers) {
 	// get parent
 	var parentNodePath = node.srcNode(inputNode,0);
