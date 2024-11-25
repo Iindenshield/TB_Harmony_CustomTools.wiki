@@ -53,6 +53,13 @@ function makeList(elements, nElements) {
 ```
 Now, ```MessageLog.trace("Is newList an Array? " + Array.isArray(newList));``` will return ```true```.
 
+### Anonymous Functions
+In JavaScript, the `function(item)` is known as an anonymous/callback function.
+> **Parameters**  
+> item: a placeholder for the actual element we are calling the function over    
+
+Notice that `function(item)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment.
+
 ### getAllDescendants()
 > **Parameters**  
 > parentNodePath : the full path of a node   
@@ -113,7 +120,19 @@ if (directChildren.length === 0) {
 	}
 ```
 
-## Further improvements
+## Hierarchy (so far)
+
+
+## renameSublayers()
+
+
+### getParentLayer()
+
+
+## matchPivotToDrawingCenter()
+
+
+------------> midPointAt credits
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
