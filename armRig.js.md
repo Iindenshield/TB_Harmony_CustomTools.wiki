@@ -82,6 +82,38 @@ function getAllDescendants(parentNodePath) {
 }
 ```
 
+#### Code Breakdown
+Recursion ensures that not only the direct children but also grandchildren, great-grandchildren, etc., are collected. Moreover, it is particularly suited for tree-like structures. In the end, the function combines the current list of descendants —`listOfDescendants`— with the descendants returned by the recursive call for the current child.
+
+```
+Top
+├── A
+│   ├── A1
+│   └── A2
+│       └── A21
+└── B
+```
+
+- If `getAllDescendants("Top")` is called:
+  - `directChildren` of `Top`: `[A, B]`
+  - `childDescendants` of `A`: `[A1, A2, A21]`
+  - `childDescendants` of `A1`: `[]`
+  - `childDescendants` of `A2`: `[]`
+  - `childDescendants` of `A21`: `[]`
+  - `childDescendants` of `B`: `[]`
+  - Final result: `[A, A1, A2, A21, B]`
+
+Notice that when getAllDescendants gets called on a leaf node (a node without children) —B, for example— doesn't go out of range. Indeed, the for loop condition —`c < directChildren.length`— naturally prevents the loop from executing if directChildren is empty, since 0 < 0 is false.
+However, adding an explicit check for empty lists could make the function slightly more efficient and improve readability:
+
+```javascript
+if (directChildren.length === 0) {
+                // Early exit if no children
+		return listOfDescendants; 
+	}
+```
+
+## Further improvements
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
