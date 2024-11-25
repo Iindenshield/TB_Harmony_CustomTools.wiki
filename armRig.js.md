@@ -28,7 +28,7 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 3. Create a peg for each drawing layer then match its pivot to the corresponding guide's pivot
 4. Rename sublayers accordingly to their parent drawing layer
 
-## Code analysis
+## Code Breakdown
 ### makeList()
 > **Parameters**  
 > elements : set of elements  
@@ -82,7 +82,7 @@ function getAllDescendants(parentNodePath) {
 }
 ```
 
-#### Code Breakdown
+#### Observations
 Recursion ensures that not only the direct children but also grandchildren, great-grandchildren, etc., are collected. Moreover, it is particularly suited for tree-like structures. In the end, the function combines the current list of descendants —`listOfDescendants`— with the descendants returned by the recursive call for the current child.
 
 ```
