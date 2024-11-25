@@ -113,12 +113,7 @@ if (directChildren.length === 0) {
 	}
 ```
 
-## Hierarchy (so far)
-In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me. It's determined by:
-* 
-
-
-## renameSublayers()
+### renameSublayers()
 > **Parameters**  
 > parentNodePath : the full path of a node   
 >  
@@ -149,7 +144,7 @@ function renameSublayers(listOfAllNodes, listOfSelLayers) {
 }
 ```
 
-### Anonymous Functions
+#### Anonymous Functions
 > **Parameters**  
 > item: a placeholder for the actual element we are calling the function over 
 
@@ -157,7 +152,7 @@ In JavaScript, functions that are defined without a name are known as a anonymou
 
 Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
 
-### getParentLayer(nodePath, listOfNodes)
+#### getParentLayer(nodePath, listOfNodes)
 > **Parameters**  
 > nodePath : the full path of a node   
 > listOfNodes: a list of nodes
@@ -179,13 +174,17 @@ function getParentLayer(inputNode, listOfLayers) {
 	} else {return "";}
 }
 ```
-#### Observations
+##### Observations
 What if parent node is `Top`? 
 
-## matchPivotToDrawingCenter()
+### matchPivotToDrawingCenter()
 
 
 ------------> midPointAt credits
+
+## Hierarchy (so far)
+In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me. It's determined by:
+* 
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
