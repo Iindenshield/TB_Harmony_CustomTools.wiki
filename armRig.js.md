@@ -157,14 +157,15 @@ In JavaScript, functions that are defined without a name are known as a anonymou
 
 Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
 
-### getParentLayer()
+### getParentLayer(nodePath, listOfNodes)
 > **Parameters**  
-> parentNodePath : the full path of a node   
+> nodePath : the full path of a node   
+> listOfNodes: a list of nodes
 >  
 > **Returns**  
-> an array containing all descendant nodes of the input node
+> parent node's path of the input node
 
-Find the parent of a given node.
+This recursive function finds the parent of a given node.
 
 ```javascript
 function getParentLayer(inputNode, listOfLayers) {
@@ -178,6 +179,8 @@ function getParentLayer(inputNode, listOfLayers) {
 	} else {return "";}
 }
 ```
+#### Observations
+What if parent node is `Top`? 
 
 ## matchPivotToDrawingCenter()
 
