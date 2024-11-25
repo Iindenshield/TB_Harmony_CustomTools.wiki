@@ -54,11 +54,12 @@ function makeList(elements, nElements) {
 Now, ```MessageLog.trace("Is newList an Array? " + Array.isArray(newList));``` will return ```true```.
 
 ### Anonymous Functions
-In JavaScript, the `function(item)` is known as an anonymous/callback function.
 > **Parameters**  
-> item: a placeholder for the actual element we are calling the function over    
+> item: a placeholder for the actual element we are calling the function over 
 
-Notice that `function(item)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment.
+In JavaScript, functions that are defined without a name are known as a anonymous/callback functions —`function(item)`, for example. They are usually passed as arguments to other functions, which use their returned values to perform their tasks.
+
+Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
 
 ### getAllDescendants()
 > **Parameters**  
@@ -121,7 +122,7 @@ if (directChildren.length === 0) {
 ```
 
 ## Hierarchy (so far)
-
+In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me. 
 
 ## renameSublayers()
 
