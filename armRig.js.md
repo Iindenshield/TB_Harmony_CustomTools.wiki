@@ -122,13 +122,48 @@ if (directChildren.length === 0) {
 ```
 
 ## Hierarchy (so far)
-In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me. 
+In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me. It's determined by:
+* 
+
 
 ## renameSublayers()
 
+```javascript
+function renameSublayers(sceneNodes, selNodes) {
+	sceneNodes = sceneNodes.filter(function(item) {
+		return selNodes.indexOf(item) === -1;
+	});
+	var n_sn = sceneNodes.length;
+	for (var s=0; s < n_sn; s++) {
+		// get node's parent
+		var currentNode = sceneNodes[s];
+		var parentNodePath = getParentLayer(currentNode, selNodes);
+		// in javascript "" = false
+		if (parentNodePath) {
+			parentNodeName = node.getName(parentNodePath)
+			var currentNodeName = node.getName(currentNode);
+			node.rename(currentNode, parentNodeName + "_" + currentNodeName);
+			// update node's name in sceneNodes list too (fixes cutter and hand_Line-Art)
+			sceneNodes[s] = parentNodePath + "/" + parentNodeName + "_" + currentNodeName;
+		}
+	}
+	return;
+}
+```
 
 ### getParentLayer()
 
+function getParentLayer(inputNode, listOfLayers) {
+	// get parent
+	var parentNodePath = node.srcNode(inputNode,0);
+	// if parent is one of the selected layers, get name
+	if (listOfLayers.indexOf(parentNodePath) !== -1) {
+		return parentNodePath;
+	} else if (parentNodePath) {
+		return getParentLayer(parentNodePath, listOfLayers);
+	} else {return "";}
+}
+```
 
 ## matchPivotToDrawingCenter()
 
