@@ -113,44 +113,47 @@ if (directChildren.length === 0) {
 	}
 ```
 
-### renameSublayers()
-> **Parameters**  
-> parentNodePath : the full path of a node   
->  
-> **Returns**  
-> an array containing all descendant nodes of the input node
-
-This function renames all sublayers of a given layer.
-```javascript
-function renameSublayers(listOfAllNodes, listOfSelLayers) {
-	sceneNodes = sceneNodes.filter(function(item) {
-		return selNodes.indexOf(item) === -1;
-	});
-	var n_sn = sceneNodes.length;
-	for (var s=0; s < n_sn; s++) {
-		// get node's parent
-		var currentNode = sceneNodes[s];
-		var parentNodePath = getParentLayer(currentNode, selNodes);
-		// in javascript "" = false
-		if (parentNodePath) {
-			parentNodeName = node.getName(parentNodePath)
-			var currentNodeName = node.getName(currentNode);
-			node.rename(currentNode, parentNodeName + "_" + currentNodeName);
-			// update node's name in sceneNodes list too (fixes cutter and hand_Line-Art)
-			sceneNodes[s] = parentNodePath + "/" + parentNodeName + "_" + currentNodeName;
-		}
-	}
-	return;
-}
-```
-
-#### Anonymous Functions
+### Anonymous Functions
 > **Parameters**  
 > item: a placeholder for the actual element we are calling the function over 
 
 In JavaScript, functions that are defined without a name are known as a anonymous/callback functions —`function(item)`, for example. They are usually passed as arguments to other functions, which use their returned values to perform their tasks —`.filter(), for example`.
 
 Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
+
+### renameSublayers(listOfAllNodes, listOfSelLayers)
+> **Parameters**  
+> listOfAllNodes: a list of nodes to rename
+> listOfSelLayers: a list of selected nodes   
+
+This function renames all sublayers of a given layer. Thanks to the recursive function `getParentLayer()`, it renames also non-direct children of a selected node, Cutter, for example:
+
+```
+Top
+└── Hand
+    └── Overlay-layer_1
+        └── Cutter
+```
+
+```javascript
+function renameSublayers(listOfAllNodes, listOfSelLayers) {
+	var n_sn = listOfAllNodes.length;
+	for (var s=0; s < n_sn; s++) {
+		// get node's parent
+		var currentNode = listOfAllNodes[s];
+		var parentNodePath = getParentLayer(currentNode, selNodes);
+		// in javascript "" = false
+		if (parentNodePath) {
+			parentNodeName = node.getName(parentNodePath)
+			var currentNodeName = node.getName(currentNode);
+			node.rename(currentNode, parentNodeName + "_" + currentNodeName);
+			// update node's name in listOfAllNodes too (fixes cutter and hand_Line-Art)
+			listOfAllNodes[s] = parentNodePath + "/" + parentNodeName + "_" + currentNodeName;
+		}
+	}
+	return;
+}
+```
 
 #### getParentLayer(nodePath, listOfPossibleParents)
 > **Parameters**  
@@ -208,3 +211,5 @@ Refinement to create a complete and usable arm module:
 * UI to easily managing guide drawings and rig building separately
 * Hide arm_guides-G group after building the rig
 * Group Hand, Lower_Arm and Upper_Arm under the arm-G group
+
+:arrow_right_hook: script file, [here](https://github.com/Iindenshield/TB_Harmony_CustomTools/blob/main/src/IF_ArmRig.js)
