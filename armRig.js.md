@@ -198,6 +198,47 @@ Now, let's unwind the recursion: `getParentLayer("Top")` returned value `""` is 
 
 ### matchPivotToDrawingCenter()
 
+```javascript
+function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
+	// match guide's pivot with center of drawing (ellipse)
+	// initialize bounding box corners
+	var corners = [{},{},{}];
+	// set art layer to 2 = index of lineArt layer (L)
+	var at = 2;
+	var shapeInfo = {drawing: {node: drawingLayerPath, frame: cframe}, art: at};
+	var box = Drawing.query.getBox(shapeInfo);
+		
+	// populate corners
+	corners[0].x = box.x0 /1875;		
+	corners[0].y = box.y0 /1875;		// corners[0] = { "x": xValue, "y": yValue }
+	corners[1].x = box.x1 /1875;
+	corners[1].y = box.y1 /1875;
+
+	// get the geometric center of the bounding box
+	var btmL_OGL = Point2d(corners[0].x, corners[0].y);	
+	var topR_OGL = Point2d(corners[1].x, corners[1].y);		
+	var center_OGL = midPointAt(btmL_OGL, topR_OGL, 0.5);
+		
+	// we need to inverse the drawing pivot position from the center point:
+	// Setting layer pivot on the current drawing while it is on "Apply Embedded Pivot on Drawing Layer" mode.
+	var embeddedPivotOption = node.getTextAttr(drawingLayerPath, cframe, "useDrawingPivot");
+	if (embeddedPivotOption === "Apply Embedded Pivot on Drawing Layer")
+	{
+		node.setTextAttr(drawingLayerPath, "pivot.x", 1, 0);
+		node.setTextAttr(drawingLayerPath, "pivot.y", 1, 0);	
+	}
+
+	// match guide's pivot to guidePath boundinxBox's center
+	node.setTextAttr(drawingLayerPath, "pivot.x", cframe, scene.fromOGLX(center_OGL.x));
+	node.setTextAttr(drawingLayerPath, "pivot.y", cframe, scene.fromOGLY(center_OGL.y));
+	
+	// get guide's pivot
+	var drawingLayerPivotX = node.getPivot(drawingLayerPath, cframe, "X").x;	
+ 	var drawingLayerPivotY = node.getPivot(drawingLayerPath, cframe, "Y").y;
+
+	return [drawingLayerPivotX, drawingLayerPivotY];
+}
+```
 
 ------------> midPointAt credits
 
