@@ -190,13 +190,8 @@ In this example, `Overlay-layer_1` is directly connected to `Hand` so, `node.src
   - `node.srcNode` of `Top`: `""`
   - `getParentLayer` of `Top`: `""`
 
-In this scenario, `parentNodePath = Top/Hand` —it's not empty— so `else if` condition is true and recursive call over `Top/Hand`. Now, `parentNodePathTop = Top` and again `else if` condition is true so recursive call over `Top`. This time `parentNodePath = ""` because `Top` is the scene's root and doesn't act as a regular node with a parent. Therefore, the function enters the `else` block and `getParentLayer(Top)` returns `""`. Since `getParentLayer(Top/Hand)` returns `getParentLayer(Top)`, `getParentLayer(Top/Hand)` returns `""` as well. `getParentLayer("Top/Hand/Overlay-layer_1")` returns `getParentLayer(Top/Hand)` and for this reason, it finally returns `""`, meaning that "Top/Hand/Overlay-layer_1" has no parent among the listOfPossibleParents, as expected.
-
-is the scene's root and cannot itself have a parent,
-
-Overlay-layer_1
-hand
-Top
+In this scenario, `parentNodePath = Top/Hand` —it's not empty— so the `else if` condition is true and function makes a recursive call with `getParentLayer("Top/Hand")`. Now, `parentNodePathTop = Top`, so again, the `else if` condition is true. amd the function makes another recursive call with `getParentLayer("Top")`. This time `parentNodePath = ""` because `Top` is the scene's root and doesn't act as a regular node with a parent. Therefore, the function enters the `else` block and returns `""`. 
+Now, let's unwind the recursion: `getParentLayer("Top")` returned value `""` is passed back to the previous recursive call, so `getParentLayer("Top/Hand")` also returns `""`. This value is passed back to the initial call, so `getParentLayer("Top/Hand/Overlay-layer_1")` also returns `""`. As expected, "Top/Hand/Overlay-layer_1" has no parent among the listOfPossibleParents.
 
 ### matchPivotToDrawingCenter()
 
