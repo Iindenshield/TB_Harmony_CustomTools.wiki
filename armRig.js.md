@@ -152,10 +152,10 @@ In JavaScript, functions that are defined without a name are known as a anonymou
 
 Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
 
-#### getParentLayer(nodePath, listOfNodes)
+#### getParentLayer(nodePath, listOfPossibleParents)
 > **Parameters**  
 > nodePath : the full path of a node   
-> listOfNodes: a list of nodes
+> listOfPossibleParents: a list of possible parent nodes
 >  
 > **Returns**  
 > parent node's path of the input node
@@ -176,6 +176,27 @@ function getParentLayer(inputNode, listOfLayers) {
 ```
 ##### Observations
 What if parent node is `Top`? 
+```
+Top
+ └─ Hand
+     └─ Overlay-layer_1
+```
+In this example, `Overlay-layer_1` is directly connected to `Hand` so, `node.srcNode("Top/Hand/Overlay-layer_1", 0)` will return `Top/Hand`. Since `Top/Hand` is in listOfPossibleParents, `if` condition is true and the function returns `Top/Hand`. Let's assume `Top/Hand` is not in listOfPossibleParents. 
+
+- If `getParentLayer("Top/Hand/Overlay-layer_1")` is called:
+  - `node.srcNode` of `Overlay-layer_1`: `getParentLayer(Top/Hand)`
+  - `node.srcNode` of `Top/Hand`: `Top`
+  - `getParentLayer` of `Top/Hand`: `getParentLayer(Top)`
+  - `node.srcNode` of `Top`: `""`
+  - `getParentLayer` of `Top`: `""`
+
+In this scenario, `parentNodePath = Top/Hand` —it's not empty— so `else if` condition is true and recursive call over `Top/Hand`. Now, `parentNodePathTop = Top` and again `else if` condition is true so recursive call over `Top`. This time `parentNodePath = ""` because `Top` is the scene's root and doesn't act as a regular node with a parent. Therefore, the function enters the `else` block and `getParentLayer(Top)` returns `""`. Since `getParentLayer(Top/Hand)` returns `getParentLayer(Top)`, `getParentLayer(Top/Hand)` returns `""` as well. `getParentLayer("Top/Hand/Overlay-layer_1")` returns `getParentLayer(Top/Hand)` and for this reason, it finally returns `""`, meaning that "Top/Hand/Overlay-layer_1" has no parent among the listOfPossibleParents, as expected.
+
+is the scene's root and cannot itself have a parent,
+
+Overlay-layer_1
+hand
+Top
 
 ### matchPivotToDrawingCenter()
 
