@@ -204,7 +204,7 @@ Now, let's unwind the recursion: `getParentLayer("Top")` returned value `""` is 
 > **Returns**  
 > a list of two elements: drawing layer's pivot X and drawing layer's pivot Y
 
-This function is used to match guide's pivot to the center of its artwork, an ellipse. By doing so, we can skip the step of copy-pasteSpecial each joint guide, scale it and place it in the middle of the guide (as shown in [Perfect Arm Joints in Harmony 22](https://www.youtube.com/watch?v=m_hs9519r2U)). <--- CHECK
+This function is used to match guide's pivot to the center of its artwork, an ellipse. By doing so, we can skip the step of copy-pasteSpecial each joint guide, scale it and place it in the middle of the guide (as shown in [Perfect Arm Joints in Harmony 22](https://youtu.be/m_hs9519r2U?si=PfBNlgNWlrvHBBC-&t=98)).
 
 ```javascript
 function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
@@ -256,6 +256,8 @@ Then, these corners will be used to determine the bounding box's center.
 
 ![center](https://github.com/user-attachments/assets/4afaa3d5-192c-41ff-a459-32f5552fef83)
 
+Note: to print `corners` in a readable format —instead of `[object Object]`, use `JSON.stringify()`.
+
 ### 5.2 Art layers
 In TB Harmony, there are four art layers (Underlay, Colour-Art, Line-Art, Overlay) and each of them is identified by their index:
 | Index  | Art Layer |
@@ -265,7 +267,7 @@ In TB Harmony, there are four art layers (Underlay, Colour-Art, Line-Art, Overla
 | 2  | Line-Art  |
 | 3  | Overlay  |
 
-Here, guide's artwork is on the Line-Art layer only therefore `var at = 2`.
+Here, guide's artwork is on the Line-Art layer only, therefore `var at = 2`.
 
 ### 5.3 Aknowledgement
 Despite the simple algorithm, translating it into code has been an interesting challenge. Luckily, analyzing [Yu Ueda's Set Layer Pivot At The Center Of Drawing script](https://github.com/yueda1984/ANM_Set_Layer_Pivots_At_Center_Of_Drawings) has been of great help and reference.
