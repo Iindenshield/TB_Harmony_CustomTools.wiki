@@ -1,11 +1,11 @@
-#ANIM
-
 ## How it works
 ###### DISCLAIMER: I won't explain the process of building an arm.
 
 1. Create three drawing layers: Upper_Arm-guide, Lower_Arm-guide and Hand-guide. Group them under arm_guides-G
 2. On each layer, create an ellipses and place it to mark the corresponding joint position (e.g. Lower_Arm-guide's ellipses represents the elbow joint)
 3. Draw the arm following the guides (useful tutorial by Fabio Gioffre: [Perfect Arm Joints in Harmony 22](https://www.youtube.com/watch?v=m_hs9519r2U)) and store each part on separate drawing layers: Upper_Arm, Lower_Arm and Hand
+
+![guides](https://github.com/user-attachments/assets/0cf261b9-8ce7-4baa-9c04-602e00c6deb4)
 
 > Expected arm's structure (Hand, Lower_Arm and Upper_Arm may have sublayers such as CUTTER, OVERLAY, etc...):
 ```
@@ -278,6 +278,8 @@ Despite the simple algorithm, translating it into code has been an interesting c
 Here's the final arm rig structure:
 
 ![ris](https://github.com/user-attachments/assets/e5af4159-4358-4903-b2b4-9554e1eb0ead)
+
+![animRig-ezgif com-reverse](https://github.com/user-attachments/assets/86db48f2-f514-4d63-bde8-912f2f81113e)
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
