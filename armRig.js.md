@@ -285,6 +285,6 @@ Refinement to create a complete and usable arm module:
 * UI to easily managing guide drawings and rig building separately
 * Hide arm_guides-G group after building the rig
 * Group Hand, Lower_Arm and Upper_Arm under the arm-G group
-* Create a **actual** arm rig (IK, FK, ...:))
+* Create an **actual** arm rig (IK, FK, ...:))
 
 :arrow_right_hook: script file, [here](https://github.com/Iindenshield/TB_Harmony_CustomTools/blob/main/src/IF_ArmRig.js)
