@@ -29,7 +29,7 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 4. Rename sublayers accordingly to their parent drawing layer
 
 ## Code Breakdown
-### makeList()
+### 1. makeList()
 > **Parameters**  
 > elements : set of elements  
 > nElements : number of elements  
@@ -53,7 +53,7 @@ function makeList(elements, nElements) {
 ```
 Now, ```MessageLog.trace("Is newList an Array? " + Array.isArray(newList));``` will return ```true```.
 
-### getAllDescendants()
+### 2. getAllDescendants()
 > **Parameters**  
 > parentNodePath : the full path of a node   
 >  
@@ -82,7 +82,7 @@ function getAllDescendants(parentNodePath) {
 }
 ```
 
-#### Observations
+#### 2.1 Observations
 Recursion ensures that not only the direct children but also grandchildren, great-grandchildren, etc., are collected. Moreover, it is particularly suited for tree-like structures. In the end, the function combines the current list of descendants —`listOfDescendants`— with the descendants returned by the recursive call for the current child.
 
 ```
@@ -113,7 +113,7 @@ if (directChildren.length === 0) {
 	}
 ```
 
-### Anonymous Functions
+### 3. Anonymous Functions
 > **Parameters**  
 > item: a placeholder for the actual element we are calling the function over 
 
@@ -121,7 +121,7 @@ In JavaScript, functions that are defined without a name are known as a anonymou
 
 Notice that `function(parameters)` is the traditional function syntax in JS. However, it can be replaced with arrow functions `=>` when supported by the environment: `(parameter => operations)`.
 
-### renameSublayers(listOfAllNodes, listOfSelLayers)
+### 4. renameSublayers(listOfAllNodes, listOfSelLayers)
 > **Parameters**  
 > listOfAllNodes: a list of nodes to rename
 > listOfSelLayers: a list of selected nodes   
@@ -155,7 +155,7 @@ function renameSublayers(listOfAllNodes, listOfSelLayers) {
 }
 ```
 
-#### getParentLayer(nodePath, listOfPossibleParents)
+#### 4.1 getParentLayer(nodePath, listOfPossibleParents)
 > **Parameters**  
 > nodePath : the full path of a node   
 > listOfPossibleParents: a list of possible parent nodes
@@ -177,7 +177,7 @@ function getParentLayer(inputNode, listOfLayers) {
 	} else {return "";}
 }
 ```
-##### Observations
+#### 4.2 Observations
 What if parent node is `Top`? 
 ```
 Top
@@ -196,11 +196,19 @@ In this example, `Overlay-layer_1` is directly connected to `Hand` so, `node.src
 In this scenario, `parentNodePath = Top/Hand` —it's not empty— so the `else if` condition is true and function makes a recursive call with `getParentLayer("Top/Hand")`. Now, `parentNodePathTop = Top`, so again, the `else if` condition is true. amd the function makes another recursive call with `getParentLayer("Top")`. This time `parentNodePath = ""` because `Top` is the scene's root and doesn't act as a regular node with a parent. Therefore, the function enters the `else` block and returns `""`. 
 Now, let's unwind the recursion: `getParentLayer("Top")` returned value `""` is passed back to the previous recursive call, so `getParentLayer("Top/Hand")` also returns `""`. This value is passed back to the initial call, so `getParentLayer("Top/Hand/Overlay-layer_1")` also returns `""`. As expected, "Top/Hand/Overlay-layer_1" has no parent among the listOfPossibleParents.
 
-### matchPivotToDrawingCenter()
+### 5. matchPivotToDrawingCenter(drawingLayerPath, currentFrame)
+> **Parameters**  
+> drawingLayer : drawing layer's path  
+> currentFrame : current frame number
+>  
+> **Returns**  
+> a list of two elements: drawing layer's pivot X and drawing layer's pivot Y
+
+This function is used to match guide's pivot to the center of its artwork, an ellipse. By doing so, we can skip the step of copy-pasteSpecial each joint guide, scale it and place it in the middle of the guide (as shown in [Perfect Arm Joints in Harmony 22](https://www.youtube.com/watch?v=m_hs9519r2U)). <--- CHECK
 
 ```javascript
 function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
-	// match guide's pivot with center of drawing (ellipse)
+	// match guide's pivot to the center of drawing (ellipse)
 	// initialize bounding box corners
 	var corners = [{},{},{}];
 	// set art layer to 2 = index of lineArt layer (L)
@@ -239,12 +247,17 @@ function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
 	return [drawingLayerPivotX, drawingLayerPivotY];
 }
 ```
+The `corners` array stores the extreme points of the bounding box of a drawing node's artwork a chosen art layer:
+* corners[0] = bottom-left corner of the bounding box (x1, y1)
+* corners[1] = top-right corner of the bounding box (x0, y0)
+* corners[2] = additional information (e.g. storing the center coordinates [§Observations](#### Observations))
+
+#### 5.1 Observations
+
+
+
 
 ------------> midPointAt credits
-
-## Hierarchy (so far)
-In TB Harmony, understanding hierarchy can be tricky —or at least, seems to me. It's determined by:
-* 
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
