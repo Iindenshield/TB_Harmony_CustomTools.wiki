@@ -210,7 +210,7 @@ This function is used to match guide's pivot to the center of its artwork, an el
 function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
 	// match guide's pivot to the center of drawing (ellipse)
 	// initialize bounding box corners
-	var corners = [{},{},{}];
+	var corners = [{},{}];
 	// set art layer to 2 = index of lineArt layer (L)
 	var at = 2;
 	var shapeInfo = {drawing: {node: drawingLayerPath, frame: cframe}, art: at};
@@ -247,13 +247,26 @@ function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
 	return [drawingLayerPivotX, drawingLayerPivotY];
 }
 ```
+### 5.1 Get artwork's center
 The `corners` array stores the extreme points of the bounding box of a drawing node's artwork a chosen art layer:
 * corners[0] = bottom-left corner of the bounding box (x1, y1)
 * corners[1] = top-right corner of the bounding box (x0, y0)
 * corners[2] = additional information (e.g. storing the center coordinates [§Observations](#5.1-Observations))
+Then, these corners will be used to determine the bounding box's center.
 
-#### 5.1 Observations
+![center](https://github.com/user-attachments/assets/4afaa3d5-192c-41ff-a459-32f5552fef83)
 
+### 5.2 Art layers
+In TB Harmony, there are four art layers (Underlay, Colour-Art, Line-Art, Overlay) and each of them is identified by their index:
+| Index  | Art Layer |
+| ------------- | ------------- |
+| 0  | Underlay  |
+| 1  | Colour-Art  |
+| 2  | Line-Art  |
+| 3  | Overlay  |
+
+
+#### 5.3 Observations
 
 
 
