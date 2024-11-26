@@ -250,7 +250,7 @@ function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
 The `corners` array stores the extreme points of the bounding box of a drawing node's artwork a chosen art layer:
 * corners[0] = bottom-left corner of the bounding box (x1, y1)
 * corners[1] = top-right corner of the bounding box (x0, y0)
-* corners[2] = additional information (e.g. storing the center coordinates [§Observations](#### Observations))
+* corners[2] = additional information (e.g. storing the center coordinates [§Observations](#5.1-Observations))
 
 #### 5.1 Observations
 
