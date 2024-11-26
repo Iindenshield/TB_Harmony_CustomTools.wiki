@@ -251,7 +251,7 @@ function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
 The `corners` array stores the extreme points of the bounding box of a drawing node's artwork a chosen art layer:
 * corners[0] = bottom-left corner of the bounding box (x1, y1)
 * corners[1] = top-right corner of the bounding box (x0, y0)
-* corners[2] = additional information (e.g. storing the center coordinates [§Observations](#5.1-Observations))
+* corners[2] = additional information (e.g. storing the center coordinates)
 Then, these corners will be used to determine the bounding box's center.
 
 ![center](https://github.com/user-attachments/assets/4afaa3d5-192c-41ff-a459-32f5552fef83)
@@ -265,12 +265,10 @@ In TB Harmony, there are four art layers (Underlay, Colour-Art, Line-Art, Overla
 | 2  | Line-Art  |
 | 3  | Overlay  |
 
+Here, guide's artwork is on the Line-Art layer only therefore `var at = 2`.
 
-#### 5.3 Observations
-
-
-
-------------> midPointAt credits
+### 5.3 Aknowledgement
+Despite the simple algorithm, translating it into code has been an interesting challenge. Luckily, analyzing [Yu Ueda's Set Layer Pivot At The Center Of Drawing script](https://github.com/yueda1984/ANM_Set_Layer_Pivots_At_Center_Of_Drawings) has been of great help and reference.
 
 ## Further improvements
 Refinement to create a complete and usable arm module:
