@@ -1,3 +1,5 @@
+#ANIM
+
 ## How it works
 ###### DISCLAIMER: I won't explain the process of building an arm.
 
@@ -273,8 +275,6 @@ Here, guide's artwork is on the Line-Art layer only, therefore `var at = 2`.
 Despite the simple algorithm, translating it into code has been an interesting challenge. Luckily, analyzing [Yu Ueda's Set Layer Pivot At The Center Of Drawing script](https://github.com/yueda1984/ANM_Set_Layer_Pivots_At_Center_Of_Drawings) has been of great help and reference.
 
 ## Results
-
-anim
 Here's the final arm rig structure:
 
 ![ris](https://github.com/user-attachments/assets/e5af4159-4358-4903-b2b4-9554e1eb0ead)
@@ -285,6 +285,6 @@ Refinement to create a complete and usable arm module:
 * UI to easily managing guide drawings and rig building separately
 * Hide arm_guides-G group after building the rig
 * Group Hand, Lower_Arm and Upper_Arm under the arm-G group
-* Create a *real* arm rig (IK, FK, ...:))
+* Create a **actual** arm rig (IK, FK, ...:))
 
 :arrow_right_hook: script file, [here](https://github.com/Iindenshield/TB_Harmony_CustomTools/blob/main/src/IF_ArmRig.js)
