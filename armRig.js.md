@@ -204,7 +204,7 @@ Now, let's unwind the recursion: `getParentLayer("Top")` returned value `""` is 
 > **Returns**  
 > a list of two elements: drawing layer's pivot X and drawing layer's pivot Y
 
-This function is used to match guide's pivot to the center of its artwork, an ellipse. By doing so, we can skip the step of copy-pasteSpecial each joint guide, scale it and place it in the middle of the guide (as shown in [Perfect Arm Joints in Harmony 22](https://youtu.be/m_hs9519r2U?si=PfBNlgNWlrvHBBC-&t=98)).
+This function is used to match guide's pivot to the center of its artwork, here it's an ellipse. By doing so, we can skip the step of copy-pastying special each ellipse-joint guide, scale it and place it in the middle of the guide (as shown in [Perfect Arm Joints in Harmony 22](https://youtu.be/m_hs9519r2U?si=PfBNlgNWlrvHBBC-&t=98)) as a reference for guide's peg pivot point.
 
 ```javascript
 function matchPivotToDrawingCenter(drawingLayerPath, cframe) {
