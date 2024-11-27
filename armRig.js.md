@@ -28,7 +28,7 @@ The algorithm is inspired by popular Autodesk Maya auto-rigging tools (e.g.: mGe
 1. Get a list of selected nodes and a list of all nodes in the scene (except for arm guides)
 2. Create extra pegs: arm master and lower arm + hand peg
 3. Create a peg for each drawing layer then match its pivot to the corresponding guide's pivot
-4. Rename sublayers accordingly to their parent drawing layer
+4. Rename sublayers accordingly to their parent drawing layer (batch renaming for consistency)
 
 ## Code Breakdown
 ### 1. makeList()
